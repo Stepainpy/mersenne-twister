@@ -11,8 +11,14 @@
 #include <stdlib.h>
 #include <inttypes.h>
 
-#include "32-bit/mt19937_32.h"
-#include "64-bit/mt19937_64.h"
+#include <32-bit/mt19937_32.h>
+#include <64-bit/mt19937_64.h>
+
+#define TVFN_DISCARD_32 "tests/test-vector-32-discard.txt"
+#define TVFN_DISCARD_64 "tests/test-vector-64-discard.txt"
+
+#define TVFN_SEED_ARRAY_32 "tests/test-vector-32-seed-array.txt"
+#define TVFN_SEED_ARRAY_64 "tests/test-vector-64-seed-array.txt"
 
 #define error_msg(strlit) do { \
     fputs(strlit"\n", stderr); \
@@ -29,9 +35,9 @@ int test_discard(void) {
     FILE* tvfile32 = NULL;
     FILE* tvfile64 = NULL;
 
-    tvfile32 = fopen("32-bit/test-discard-vector.txt", "r");
+    tvfile32 = fopen(TVFN_DISCARD_32, "r");
     if (!tvfile32) error_msg("Couldn't open 32 bit test discard vector");
-    tvfile64 = fopen("64-bit/test-discard-vector.txt", "r");
+    tvfile64 = fopen(TVFN_DISCARD_64, "r");
     if (!tvfile64) error_msg("Couldn't open 64 bit test discard vector");
 
     if (!fscanf(tvfile32, "%"SCNu32, &seed32)) error_msg("Couldn't read 32 bit seed");
@@ -71,9 +77,9 @@ int test_seed_array(void) {
     FILE* tvfile32 = NULL;
     FILE* tvfile64 = NULL;
 
-    tvfile32 = fopen("32-bit/test-seed-array-vector.txt", "r");
+    tvfile32 = fopen(TVFN_SEED_ARRAY_32, "r");
     if (!tvfile32) error_msg("Couldn't open 32 bit test seed array vector");
-    tvfile64 = fopen("64-bit/test-seed-array-vector.txt", "r");
+    tvfile64 = fopen(TVFN_SEED_ARRAY_64, "r");
     if (!tvfile64) error_msg("Couldn't open 64 bit test seed array vector");
 
     if (!fscanf(tvfile32, "%i", &sdsz32)) error_msg("Couldn't read count of 32 bit seeds");
