@@ -23,12 +23,18 @@
 #define MT_UPPER (~MTW_C(0) << MT_R)
 #define MT_LOWER (~MT_UPPER)
 
-#define _CONCAT(x, y)         x##y
-#define  CONCAT(x, y) _CONCAT(x, y)
-#define MTW_C CONCAT(CONCAT(UINT, MT_W), _C)
-typedef       CONCAT(CONCAT(uint, MT_W), _t) mtw_t;
+#define MTN_CONCAT2I(x, y   ) x ## y
+#define MTN_CONCAT3I(x, y, z) x ## y ## z
 
-static void mt19937_64i_twist(mt19937_64_t* e) {
+#define MTN_CONCAT2(x, y   ) MTN_CONCAT2I(x, y   )
+#define MTN_CONCAT3(x, y, z) MTN_CONCAT3I(x, y, z)
+
+#define MTN_NAME(name) MTN_CONCAT2(MTN_CONCAT2(mt19937_, MT_W), MTN_CONCAT2(_, name))
+
+#define MTW_C MTN_CONCAT3(UINT, MT_W, _C)
+typedef       MTN_CONCAT3(uint, MT_W, _t) mtw_t;
+
+static void MTN_NAME(twist)(MTN_NAME(t)* e) {
     static const mtw_t chA[2] = {0, MT_A};
     mtw_t i;
 
@@ -50,7 +56,7 @@ static void mt19937_64i_twist(mt19937_64_t* e) {
     e->pos = 0;
 }
 
-int mt19937_64_seed(mt19937_64_t* e, mtw_t s) {
+int MTN_NAME(seed)(MTN_NAME(t)* e, mtw_t s) {
     mtw_t i; if (!e) return 1;
 
     e->state[0] = s;
@@ -65,10 +71,10 @@ int mt19937_64_seed(mt19937_64_t* e, mtw_t s) {
     return 0;
 }
 
-int mt19937_64_seed_array(mt19937_64_t* e, const mtw_t ss[], size_t c) {
+int MTN_NAME(seed_array)(MTN_NAME(t)* e, const mtw_t ss[], size_t c) {
     mtw_t i, j; size_t k;
     if (!e || !ss || !c) return 1;
-    mt19937_64_seed(e, MTW_C(19650218));
+    MTN_NAME(seed)(e, MTW_C(19650218));
 
     i = 1; j = 0;
     k = MT_N > c ? MT_N : c;
@@ -95,9 +101,9 @@ int mt19937_64_seed_array(mt19937_64_t* e, const mtw_t ss[], size_t c) {
     return 0;
 }
 
-mtw_t mt19937_64_generate(mt19937_64_t* e) {
+mtw_t MTN_NAME(generate)(MTN_NAME(t)* e) {
     mtw_t x; if (!e) return 1;
-    if (e->pos >= MT_N) mt19937_64i_twist(e);
+    if (e->pos >= MT_N) MTN_NAME(twist)(e);
 
     x = e->state[e->pos++];
     x ^= (x >> MT_U) & MT_D;
@@ -108,11 +114,11 @@ mtw_t mt19937_64_generate(mt19937_64_t* e) {
     return x;
 }
 
-int mt19937_64_discard(mt19937_64_t* e, size_t count) {
+int MTN_NAME(discard)(MTN_NAME(t)* e, size_t count) {
     if (!e) return 1;
     while (count > MT_N - e->pos) {
         count -= MT_N - e->pos;
-        mt19937_64i_twist(e);
+        MTN_NAME(twist)(e);
     }
     e->pos += count;
     return 0;
