@@ -1,12 +1,3 @@
-/* Mersenne Twister tests
- *
- * Homepage: https://math.sci.hiroshima-u.ac.jp/m-mat/MT/emt.html
- *
- * Test vector from:
- * 32 bit: https://math.sci.hiroshima-u.ac.jp/m-mat/MT/MT2002/emt19937ar.html
- * 64 bit: https://math.sci.hiroshima-u.ac.jp/m-mat/MT/emt64.html
- */
-
 #include <stdio.h>
 #include <stdlib.h>
 #include <inttypes.h>
