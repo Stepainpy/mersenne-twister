@@ -19,7 +19,5 @@ clean:
 
 test: $(TESTEXE)
 
-$(TESTEXE): tests/test.c \
-32-bit/mt19937_32.h 32-bit/mt19937_32.c \
-64-bit/mt19937_64.h 64-bit/mt19937_64.c
-	$(CC) -o $@ $^ -I. $(CFLAGS)
+$(TESTEXE): tests/test.c src/c/32-bit/mt19937_32.c src/c/64-bit/mt19937_64.c
+	$(CC) -o $@ $^ -Isrc/c $(CFLAGS)
