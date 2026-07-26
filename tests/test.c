@@ -6,10 +6,10 @@
 #include <64-bit/mt19937_64.h>
 
 #define TVFN_DISCARD_32 "tests/assets/test-vector-32-discard.txt"
-#define TVFN_DISCARD_64 "tests/assets/test-vector-64-discard.txt"
+#define TVFN_DISCARD_64 "tests/assets/test-vector-u64-discard.txt"
 
 #define TVFN_SEED_ARRAY_32 "tests/assets/test-vector-32-seed-array.txt"
-#define TVFN_SEED_ARRAY_64 "tests/assets/test-vector-64-seed-array.txt"
+#define TVFN_SEED_ARRAY_64 "tests/assets/test-vector-u64-seed-array.txt"
 
 #define error_msg(strlit) do { \
     fputs(strlit"\n", stderr); \
